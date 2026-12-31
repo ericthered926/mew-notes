@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Links and tags · Mew Notes help</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav><a href="../../">Mew Notes help</a></nav>
+<main>
+<h1 id="links-and-tags">Links and tags</h1>
+<ul class="contents">
+<li><a href="#link-to-another-note">Link to another note</a></li>
+<li><a href="#open-a-link">Open a link</a></li>
+<li><a href="#add-a-web-link-block">Add a web link block</a></li>
+<li><a href="#tags">Tags</a></li>
+<li><a href="#tag-several-notes-at-once">Tag several notes at once</a></li>
+<li><a href="#archive">Archive</a></li>
+<li><a href="#hide-a-note-from-siri-and-shortcuts">Hide a note from Siri and Shortcuts</a></li>
+<li><a href="#sorting-and-built-in-entries">Sorting and built-in entries</a></li>
+</ul>
+<h2 id="link-to-another-note">Link to another note</h2>
+<ol>
+<li>Type <code>[[</code>, or choose <strong>Link to note</strong> in the slash menu.</li>
+<li>Pick the note from the list.</li>
+</ol>
+<p>The link stores the note's permanent id, so it keeps working if you rename the note. Off the line you are editing it shows the note's title. If the note no longer exists it shows &quot;Missing note&quot;.</p>
+<p>You can also type a note's title: <code>[[Title]]</code>, <code>[[Title#Heading]]</code> (a heading in that note) or <code>[[#Heading]]</code> (a heading in this note). Opening it goes to the heading if you gave one.</p>
+<ul>
+<li>If several notes share the title, Mew asks which one (&quot;Choose a note&quot;).</li>
+<li>If none matches, it says &quot;Linked note not found&quot;. Right after launch, while Mew rebuilds its search index, this can also happen for a note that exists; try again in a moment.</li>
+<li>If the heading is missing, it opens the note at its top and says &quot;Heading not found&quot;.</li>
+</ul>
+<h2 id="open-a-link">Open a link</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A note opened read-only</td>
+<td>Tap or click</td>
+</tr>
+<tr>
+<td>Touch</td>
+<td>Tap, if you are not typing in that text; otherwise a tap places the caret and shows a floating <strong>Open link</strong> pill</td>
+</tr>
+<tr>
+<td>Mouse</td>
+<td>⌘-click (Mac) or Ctrl-click (desktop), or click the floating <strong>Open link</strong> pill at the caret</td>
+</tr>
+<tr>
+<td>Keyboard</td>
+<td><strong>Open Link</strong>, ⇧⌘O or Ctrl+Shift+O, for the link at the caret</td>
+</tr>
+</tbody>
+</table></div>
+<p>On Android, hide the on-screen keyboard first and a tap opens the link directly.</p>
+<p>Mew opens <code>http</code>, <code>https</code> and <code>mailto</code> links in your browser or mail app. Any other kind of link is treated as ordinary text.</p>
+<p>Opening a linked note adds to a Back history: use the Back button (<strong>on desktop</strong>, Esc also goes back).</p>
+<h2 id="add-a-web-link-block">Add a web link block</h2>
+<p>Choose <strong>Web link</strong> in the slash menu (type <code>/</code>, or press the toolbar's <strong>/</strong> button) and enter the address.</p>
+<ul>
+<li>The card fills in the page's title, description, site name and picture (or the site's icon) once the site answers, and keeps them in the note.</li>
+<li>Without a connection, or with <strong>Fetch link previews</strong> off (<a href="../../privacy/">Privacy</a>), it shows the address.</li>
+<li>To change the address, long-press or right-click the card and choose <strong>Edit Link…</strong>. The new page's preview replaces the old one.</li>
+<li>Pasting an address into text keeps it a link in the text; it never becomes a card.</li>
+</ul>
+<h2 id="tags">Tags</h2>
+<p>Type <code>#word</code> in a note's text. A tag starts with a letter and may contain letters, digits, <code>-</code>, <code>_</code> and <code>/</code> (<code>#work/plans</code> is one tag). Tags are not case sensitive. <code>#</code> inside code or in a link is not a tag.</p>
+<p>To filter by a tag:</p>
+<ul>
+<li><strong>Tap a tag</strong> in a note to show the notes with that tag. While you are typing in that text, or with a mouse, open it like a link: ⌘-click, Ctrl-click or <strong>Open Link</strong>.</li>
+<li><strong>Type <code>#tag</code> in the search bar.</strong> Finished tags must all match. While you type, Mew suggests up to five tags.</li>
+<li><strong>Tag sidebar:</strong> choose a tag to show only it. To add or remove it from the filter, ⌘-click it on the Mac; on Android and desktop use the button at the end of its row, or Ctrl-click. Choose <strong>All Notes</strong> to clear the tags.</li>
+<li><strong>Chips:</strong> on phones, iPad and in narrower windows, tap a chip to turn a tag or filter on or off.</li>
+</ul>
+<h2 id="tag-several-notes-at-once">Tag several notes at once</h2>
+<p>Select notes in the list and choose <strong>Tags…</strong> (on Android and desktop it is under <strong>⋮</strong>), or choose <strong>Tags…</strong> in one note's menu. Each tag shows whether all, some or none of the notes have it, and you can type a new one. <strong>Apply</strong> writes the notes and offers <strong>Undo</strong>. Adding a tag does not change the note's text. Removing one also takes <code>#tag</code> out of the text; you choose whether to delete the word or keep it without its <code>#</code>.</p>
+<h2 id="archive">Archive</h2>
+<p><strong>Archive</strong> takes a note out of the list without deleting it. It is in a note's menu, its ⋯ menu, the swipe choices and, with several notes selected, the selection actions. The <strong>Archive</strong> view (sidebar or chip) holds archived notes, and lists snoozed notes under <strong>Snoozed</strong> with when they return. Search still finds archived notes and marks them <strong>Archived</strong>. Snoozing an archived note brings it back to the list; editing it does not.</p>
+<h2 id="hide-a-note-from-siri-and-shortcuts">Hide a note from Siri and Shortcuts</h2>
+<p><strong>Hide from Siri and Shortcuts</strong> in a note's ⋯ menu (iPhone, iPad and Mac) keeps the note from everything outside Mew: Siri and Shortcuts cannot list, name, read or change it. Inside Mew it works like any other note. The choice syncs. It does not lock or encrypt the note: for that, see <a href="../../help/encryption/">Encryption and locked notes</a>.</p>
+<h2 id="sorting-and-built-in-entries">Sorting and built-in entries</h2>
+<p>Tags are sorted by how many notes use them. There are also entries for <strong>Pinned</strong>, <strong>Reminders</strong> and <strong>Archive</strong>, and <strong>Hidden</strong> while a tag is hidden.</p>
+<ul>
+<li><strong>On iPad</strong> the sidebar shows the tags as chips under All Notes, Pinned, Reminders and Archive.</li>
+<li><strong>On Mac</strong> the sidebar always shows the tags.</li>
+<li><strong>On Android and desktop</strong> the sidebar shows in windows 1200 dp and wider; narrower ones show the chips.</li>
+</ul>
+<p>See also <a href="../../help/search/">Search</a>.</p>
+</main>
+<footer><p>Still stuck? Email <a href="mailto:contact@no-time.us">contact@no-time.us</a>.</p></footer>
+</body>
+</html>

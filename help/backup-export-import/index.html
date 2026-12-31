@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Backup, export and import · Mew Notes help</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav><a href="../../">Mew Notes help</a></nav>
+<main>
+<h1 id="backup-export-and-import">Backup, export and import</h1>
+<ul class="contents">
+<li><a href="#export-one-note">Export one note</a></li>
+<li><a href="#back-up-the-whole-vault">Back up the whole vault</a></li>
+<li><a href="#restore-or-import">Restore or import</a></li>
+<li><a href="#send-things-into-mew">Send things into Mew</a></li>
+<li><a href="#change-where-notes-live">Change where notes live</a></li>
+</ul>
+<h2 id="export-one-note">Export one note</h2>
+<p>Open the note's ⋯ menu and choose <strong>Export…</strong> (<strong>Export</strong> on Apple), or use the note's row menu. Formats:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Markdown (.md)</strong></td>
+<td>Reading elsewhere; drops what Markdown cannot hold</td>
+</tr>
+<tr>
+<td><strong>Mew archive (.mew)</strong></td>
+<td>Keeping everything, for another Mew: the one file holds the note and all its attachments</td>
+</tr>
+<tr>
+<td><strong>PDF (.pdf)</strong></td>
+<td>Printing and sharing; looks like the note in the Light theme, with links you can click; pictures other than JPEG become labels, drawings stay sharp; every script your device has fonts for prints, Arabic and Hebrew from right to left; emoji print in colour as your device draws them</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also in the menu:</p>
+<ul>
+<li><strong>Copy as Markdown</strong>.</li>
+<li><strong>Share…</strong> sends the note as Markdown through the system share sheet, without its attachments (Android, iPhone,
+iPad, Mac; not desktop).</li>
+</ul>
+<p>Choose <strong>Select</strong> to pick several notes and export them as a <code>.zip</code>.</p>
+<p>To move a note to another Mew with everything in it, export it as a Mew archive. Copying a note's file out of the
+notes folder by hand takes only its small attachments; the large ones are kept beside it, and another Mew shows them
+as <strong>Attachment not found</strong>. A note with an attachment that is not on this device (still downloading, say) cannot be
+exported as <code>.mew</code>; Mew says so. A single Markdown file carries no attachments, and Markdown and PDF exports leave
+out files over 64 MB.</p>
+<h2 id="back-up-the-whole-vault">Back up the whole vault</h2>
+<ol>
+<li>Open <strong>Settings › Sync &amp; Storage</strong> (Mac: <strong>General › Backup</strong>).</li>
+<li>Choose <strong>Export &amp; backup…</strong> and pick a format:
+<ul>
+<li><strong>Mew backup (.zip)</strong>: every note with its attachments. Use this for backups.</li>
+<li><strong>Markdown bundle</strong> or <strong>PDF bundle</strong>: a file for each note, written into a folder you pick. On Android
+that must be in the phone's own storage: with an SD card or a cloud drive, nothing is exported.</li>
+</ul>
+</li>
+<li>Choose where to save it.</li>
+</ol>
+<p>On Android, saving over an earlier export leaves it alone until the new one is finished. If the finished one cannot be
+written there, the chosen file may be incomplete: Mew says so and keeps the finished export, with <strong>Save again</strong>, until
+you save it, delete it or another export is saved. Some online storage does not let Mew check what it wrote: Mew says
+that too, and keeps the export the same way.</p>
+<p>A Mew backup does not hold the Trash, your settings, or an attachment that has not finished downloading to this device.</p>
+<p>With <a href="../../help/encryption/">encryption</a> on, a Mew backup is encrypted too: keep the passphrase or recovery code that goes with it.
+Markdown and PDF bundles are readable.</p>
+<p>Sync is not a backup: a deletion syncs too. Keep a <code>.zip</code> somewhere safe.</p>
+<p>Uninstalling Mew from a phone or tablet deletes its notes there: any that are neither synced nor exported are gone. On Android, Google's app backup does not include them. On a computer the notes folder stays.</p>
+<h2 id="restore-or-import">Restore or import</h2>
+<p>Use <strong>Restore from backup…</strong> in the same place. It accepts:</p>
+<ul>
+<li>a Mew <code>.zip</code> backup</li>
+<li>a <code>.zip</code> of Markdown files in folders, with their images: a Markdown bundle, or a vault from another app such as
+Obsidian. Zip the folder first</li>
+<li>a <code>.mew</code> file</li>
+<li>a <code>.md</code> or <code>.txt</code> file</li>
+</ul>
+<p>Notes go into your current notes:</p>
+<ul>
+<li><strong>From a Mew backup or a <code>.mew</code> file</strong>, a note you still have is merged with the backup's copy, not duplicated. That
+does not undo your changes: what you wrote since the backup stays.</li>
+<li><strong>From Markdown or text</strong>, every file becomes a new note. Importing the same files twice gives you two of each.</li>
+<li>If the copy of a note on your device is damaged, the backup's copy is added beside it.</li>
+<li>If the backup file itself is damaged, Mew says so and restores nothing.</li>
+</ul>
+<p>Mew skips a <code>.mew</code> file from a newer version, one that cannot be read, and a text file that is not UTF-8. Afterwards it
+counts what did not come in, including files no note links to, and names the first few. <strong>Settings › About › Logs</strong>
+lists them, up to 500; those file names are then in the log if you share it.</p>
+<p>In Markdown files:</p>
+<ul>
+<li>A <code># Title</code> on the first line, or first below a <code>---</code> front matter block, becomes the note's title when an empty line
+follows it. Otherwise the file's name does.</li>
+<li>Pictures and files the note links to (<code>![](Attachments/pic.png)</code>, <code>![[pic.png]]</code>) come along with it. A link alone on
+its line becomes the picture or file; inside other text it stays as text and the file is added below that paragraph.</li>
+<li>A web address, or a link that matches nothing, stays the text you typed.</li>
+<li>Links written with a note's title (<code>[[Title]]</code>, <code>[[Title#heading|alias]]</code>, <code>![[Title]]</code>) are linked to that note. If
+more than one note has the title, the link stays as typed.</li>
+<li>A drawing from Mew's own Markdown export comes back as an SVG file, which Mew keeps but cannot show: tap it to open it
+in another app.</li>
+</ul>
+<h2 id="send-things-into-mew">Send things into Mew</h2>
+<ul>
+<li><strong>On iPhone, iPad and Mac</strong>, use the share sheet and choose Mew to make a note from text, links, pictures, videos or files. On these, you can also drop text and Markdown files on the notes list.</li>
+<li><strong>On Android</strong>, share text or files of any type to Mew. A shared web page keeps its title. A shared backup <code>.zip</code> is restored only after you confirm.</li>
+<li><strong>Open with Mew</strong> (all platforms): a <code>.mew</code> or Markdown file opened from a file manager, Files or Finder becomes a note made from a copy. The file itself is not changed.
+<ul>
+<li>On Linux and Windows, double-click a <code>.mew</code> file; for a Markdown file choose Mew under Open With.</li>
+<li>Android has no file type for <code>.mew</code>, so Mew can be offered for other files too; it says it cannot open them.</li>
+</ul>
+</li>
+<li>A shared or opened <code>.mew</code> never changes a note you have. If you have the same note with the same content, that note opens; otherwise it becomes a separate note. Restoring a backup merges instead (above).</li>
+<li>Each other shared file becomes a note named after it. Files up to 1 GB are attached.</li>
+<li>If something cannot be saved as a note yet (the device is full, or a <code>.mew</code> from a newer Mew), Mew keeps it, says so and tries again later. A damaged <code>.mew</code> becomes a note with the file attached, which says Mew could not open it. If Android cannot even copy what you shared, Mew says it does not have it, so you can share it again.</li>
+</ul>
+<h2 id="change-where-notes-live">Change where notes live</h2>
+<p>See <a href="../../help/getting-started/">Getting started</a>.</p>
+</main>
+<footer><p>Still stuck? Email <a href="mailto:contact@no-time.us">contact@no-time.us</a>.</p></footer>
+</body>
+</html>

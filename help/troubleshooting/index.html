@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Troubleshooting · Mew Notes help</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav><a href="../../">Mew Notes help</a></nav>
+<main>
+<h1 id="troubleshooting">Troubleshooting</h1>
+<ul class="contents">
+<li><a href="#sync">Sync</a></li>
+<li><a href="#notes">Notes</a></li>
+<li><a href="#encryption">Encryption</a></li>
+<li><a href="#reminders">Reminders</a></li>
+<li><a href="#video-or-a-phones-recording-does-not-play-on-desktop">Video or a phone&#x27;s recording does not play on desktop</a></li>
+<li><a href="#find-the-logs">Find the logs</a></li>
+</ul>
+<h2 id="sync">Sync</h2>
+<p><strong>Sync says Offline or Sync failed.</strong> Settings › Sync &amp; Storage (the Mac's Sync tab) shows the message (on the Mac, so does clicking the sync button in the note window's toolbar). After a connection problem Mew tries again on its own. If it keeps failing, check <strong>Settings › Sync &amp; Storage › Server connection › Test connection</strong>.</p>
+<p><strong>Sync does nothing and shows no error.</strong> If the system keychain or keyring is locked, Mew waits and tries again once it can read your login. Unlock the keyring. If saving a login fails you see &quot;Couldn't save the login to the system keychain. Unlock it and try again.&quot;</p>
+<p><strong>&quot;Insecure http:// URL rejected&quot;.</strong> Use <code>https://</code>, or, for a server on your local network, turn on <strong>Allow http on your local network</strong> (see <a href="../../help/sync/">Sync</a>).</p>
+<p><strong>&quot;http:// is only allowed for a server on your local network&quot;.</strong> The server's address is not on your own network, so Mew needs <code>https://</code> for it. If the server is at home, use its local address (<code>192.168.…</code>, <code>nas.local</code>) instead of a public name.</p>
+<p><strong>Nothing syncs on mobile data.</strong> <strong>Automatic sync on Wi-Fi only</strong> may be on; <strong>Sync now</strong> always runs.</p>
+<p><strong>&quot;Mew can't reach this folder anymore&quot;.</strong> Its permission was removed or its drive is not connected. Reconnect it, or choose the folder again in <strong>Settings › Sync &amp; Storage</strong>.</p>
+<p><strong>A note needs a newer Mew</strong> (&quot;1 note needs a newer Mew to sync&quot;): a newer version of Mew wrote the note. This version leaves it as it is. Update Mew on this device.</p>
+<h2 id="notes">Notes</h2>
+<p><strong>&quot;Saved by a newer version of Mew.&quot;</strong> Mew shows the note read-only, or not at all if it cannot read it. Update Mew.</p>
+<p><strong>&quot;This note couldn't be read&quot;.</strong> The file is damaged, and Mew does not change it. <strong>Recover Text</strong> often gets its text back as a new note &quot;(title) (recovered)&quot;:</p>
+<ul>
+<li><strong>Android and desktop</strong>: in the notice that appears when the note will not open, or in the note's menu in the list.</li>
+<li><strong>iPhone, iPad and Mac</strong>: on the note's &quot;Couldn't open this note&quot; page.</li>
+</ul>
+<p>Drawings and attachments are not recovered this way; restore the note from a <a href="../../help/backup-export-import/">backup</a> for those.</p>
+<p><strong>Recovery Copies…</strong> in a note's ⋯ menu. Before sync merges another device's changes into a note, it keeps the note as it was, for 30 days (the newest three per note). If a merge went wrong, open <strong>Recovery Copies…</strong> and choose <strong>Restore as New Note</strong>: the copy becomes a new note &quot;(title) (recovered date time)&quot; beside it, and the note itself is not changed. The entry shows only when the note has copies.</p>
+<p><strong>I copied a note's file in a file manager.</strong> The copy becomes a separate note by itself, a few minutes after the
+copying is done and while Mew is open or syncing. Links and the note's own reminder stay with the original; a reminder
+written in the text is in both notes, so both alert. Copy notes in Mew's own notes folder: a copy made on the server or
+in the synced folder can stay tied to its original, so that a link opens only one of the two.</p>
+<p><strong>&quot;(recovered)&quot; in a title.</strong> The note was moved or deleted elsewhere while you had unsaved changes; they were kept as a new note. Recover Text and Recovery Copies… name their new notes the same way.</p>
+<p><strong>&quot;(conflict)&quot; in a title.</strong> An edit that could not be merged into a renamed note was kept as its own note. See <a href="../../help/sync/">Sync</a>.</p>
+<p><strong>&quot;Downloading…&quot; on a picture, video or file.</strong> The note arrived and its attachment is still on its way. It shows
+as soon as it lands; check that sync is running (<strong>Settings › Sync &amp; Storage</strong>, on the Mac the <strong>Sync</strong> tab, which
+also says how many attachments are not on this device yet). On a metered connection it waits if <strong>Automatic sync on
+Wi-Fi only</strong> is on; <strong>Sync now</strong> always runs. If it never changes, the copy on the server or in the shared folder may
+be damaged or refused; Mew tries it again once a day.</p>
+<p><strong>&quot;Attachment not found&quot;.</strong> If sync is off on this device, turn it on. Otherwise no device has sent this attachment
+to the server or shared folder yet: open Mew, with sync on, on the device that added it. A large file still being
+written into a shared folder can show this for a while; a later sync picks it up. It also shows when the note's file
+was copied out of the notes folder by hand, which leaves large attachments behind: export the note as a Mew archive
+to move it.</p>
+<p><strong>&quot;Mew can't open its storage&quot;.</strong> Mew could not open the place it keeps your notes or settings, so it shows this instead of an empty list. Nothing was deleted. The reason line says what failed: free some space, or restart the device, then choose <strong>Try again</strong>.</p>
+<p><strong>&quot;Sync couldn't start&quot;.</strong> Sync could not be set up when Mew started; the reason follows. Check <strong>Settings › Sync &amp; Storage</strong>, then restart Mew.</p>
+<p><strong>I deleted a note.</strong> Use <strong>Undo</strong> in the notice, or open the <strong>Trash</strong>: <strong>Settings › Trash</strong> on Android, desktop, iPhone and iPad, or the Mac's <strong>Settings › Trash</strong> tab. Tap a note to read it first. <strong>Restore</strong> brings a note back; <strong>Delete Permanently</strong> cannot be undone. Notes stay in the Trash until you empty it.</p>
+<h2 id="encryption">Encryption</h2>
+<p><strong>I forgot my passphrase.</strong> On a device that is set up, open <strong>Settings › Sync &amp; Storage › Encryption</strong> (the Mac's
+<strong>Sync</strong> tab) and choose <strong>Change passphrase…</strong>: your face, fingerprint or device passcode is enough there. On Linux and
+Windows, and on a new device, you need the recovery code: choose <strong>Use recovery code</strong>. Without a device that is
+set up, the passphrase or the code, the notes cannot be opened by anyone.</p>
+<p><strong>&quot;Can't reach this device's key&quot;.</strong> Unlock the device or its keyring. If it stays, enter your passphrase.</p>
+<p><strong>&quot;Encryption is waiting&quot;.</strong> The file of your key is missing or damaged on your server or in your shared folder.
+Sync a device that is already set
+up: it puts the file back.</p>
+<p><strong>&quot;Update Mew on this device&quot;.</strong> A newer version encrypted the notes. Update Mew here.</p>
+<h2 id="reminders">Reminders</h2>
+<p><strong>A reminder did not alert.</strong> Open <strong>Settings › Reminders</strong> and look at <strong>Can reminders alert here?</strong>. Check <strong>Alert on this device</strong>. On Android, allow exact alarms and turn off battery optimisation. On desktop, Mew must be running.</p>
+<p><strong>Place reminders do not alert.</strong> They need location <strong>Always</strong> (Apple), or <strong>Allow all the time</strong> with precise location (Android). On the Mac, also turn on <strong>Place reminders on this Mac</strong> in <strong>Settings › Reminders</strong>. They never alert on desktop.</p>
+<h2 id="video-or-a-phones-recording-does-not-play-on-desktop">Video or a phone's recording does not play on desktop</h2>
+<p>Install <a href="https://www.videolan.org/vlc/">VLC</a>, then quit Mew and open it again.</p>
+<h2 id="find-the-logs">Find the logs</h2>
+<p><strong>Settings › About › Logs</strong> shows the log, newest first, including earlier runs. To report a problem, write to
+<a href="mailto:contact@no-time.us">contact@no-time.us</a>, say what happened and on which device, and attach the log:</p>
+<ul>
+<li><strong>Android, iPhone, iPad and Mac</strong>: <strong>Share logs</strong> makes one text file, <code>mew-logs.txt</code>, for the share sheet.</li>
+<li><strong>Desktop</strong>: <strong>Save logs…</strong> saves that file where you choose.</li>
+<li><strong>Copy all</strong> (Android and desktop) copies the same text.</li>
+</ul>
+<p>Logs can include note titles, never note text or passwords. Nothing is sent unless you share it. <strong>Clear</strong> empties the log.</p>
+<p>If Mew does not start on desktop, the log files are in <code>~/.local/state/mew/logs</code> (Linux) or <code>%LOCALAPPDATA%\mew\logs</code>
+(Windows).</p>
+<p><strong>On desktop</strong>, &quot;Mew is already open. Switch to its window.&quot; means another copy is running.</p>
+</main>
+<footer><p>Still stuck? Email <a href="mailto:contact@no-time.us">contact@no-time.us</a>.</p></footer>
+</body>
+</html>

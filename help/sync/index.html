@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sync · Mew Notes help</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav><a href="../../">Mew Notes help</a></nav>
+<main>
+<h1 id="sync">Sync</h1>
+<ul class="contents">
+<li><a href="#set-up-a-webdav-server">Set up a WebDAV server</a></li>
+<li><a href="#set-up-a-shared-folder">Set up a shared folder</a></li>
+<li><a href="#how-often-it-syncs">How often it syncs</a></li>
+<li><a href="#when-two-devices-change-the-same-note">When two devices change the same note</a></li>
+<li><a href="#security">Security</a></li>
+</ul>
+<p>Sync is optional. Without it your notes stay on this device (&quot;Local only&quot;). You choose a destination: a <strong>WebDAV server</strong>, or a <strong>Shared folder</strong> that another app (Syncthing, Dropbox, iCloud Drive…) syncs.</p>
+<p>Settings are in <strong>Settings › Sync &amp; Storage</strong> on Android, desktop, iPhone and iPad, and in the <strong>Sync</strong> tab of Settings on the Mac. Below, <strong>Sync &amp; Storage</strong> means the Mac's <strong>Sync</strong> tab too.</p>
+<h2 id="set-up-a-webdav-server">Set up a WebDAV server</h2>
+<ol>
+<li>Choose <strong>WebDAV server</strong>.</li>
+<li>Open <strong>Server connection</strong> (on the Mac the fields are on the tab itself) and enter:
+<ul>
+<li><strong>Server URL</strong></li>
+<li><strong>Username</strong> and <strong>Password</strong></li>
+</ul>
+</li>
+<li>Press <strong>Test connection</strong>. &quot;Connected ✓&quot; means it works.</li>
+<li>Use <strong>Sync now</strong> to run it.</li>
+</ol>
+<p>It works with any WebDAV server, such as Nextcloud, ownCloud, Synology, Apache, Copyparty and <code>rclone serve webdav</code> (which fronts other storage services). Mew detects the type itself.</p>
+<h2 id="set-up-a-shared-folder">Set up a shared folder</h2>
+<p>A shared folder is a folder that another app keeps the same on each of your devices: Syncthing, Dropbox, iCloud Drive, Google Drive for desktop, the Nextcloud or OneDrive desktop client. Mew writes your notes into it and reads what your other devices wrote; the sync app only carries the files, and Mew merges the notes itself.</p>
+<ol>
+<li>In <strong>Settings › Sync &amp; Storage</strong>, choose <strong>Shared folder</strong>.</li>
+<li>Tap <strong>Folder</strong> (or <strong>Choose…</strong>) and pick the folder in the system's picker.</li>
+<li>Do the same on each device, picking the same shared folder there. Mew syncs at once, and then <a href="#how-often-it-syncs">as often as with a server</a>.</li>
+</ol>
+<p><strong>Settings › Sync &amp; Storage</strong> shows when it last synced and, after a sync, how many conflict copies it merged back and how many notes are still arriving (being downloaded or written by the sync app; Mew reads them on a later sync).</p>
+<h3 id="syncthing-android-desktop">Syncthing (Android, desktop)</h3>
+<ol>
+<li>Install Syncthing on each device (on Android, Syncthing-Fork) and share one folder between them, for example <code>Mew</code>.</li>
+<li>On Android, pick that folder in Mew's folder picker (Internal storage › Sync › Mew, or wherever Syncthing keeps it) and allow access. Mew keeps the permission, so it syncs after a restart and in the background.</li>
+<li>On a computer, pick the same Syncthing folder.</li>
+</ol>
+<p>Mew ignores Syncthing's own files and folders, and merges its conflict copies (<code>Note.sync-conflict-….mew</code>) back into their notes.</p>
+<h3 id="dropbox-iphone-ipad-mac-desktop">Dropbox (iPhone, iPad, Mac, desktop)</h3>
+<ul>
+<li><strong>Mac and desktop</strong>: pick a folder inside your Dropbox folder.</li>
+<li><strong>iPhone and iPad</strong>: Dropbox must be installed and turned on in the Files app (Browse › ⋯ › Edit). Then pick a Dropbox folder in Mew's picker.</li>
+</ul>
+<p>Dropbox's &quot;conflicted copy&quot; files are merged back into their notes.</p>
+<h3 id="icloud-drive-iphone-ipad-mac">iCloud Drive (iPhone, iPad, Mac)</h3>
+<p>Pick a folder in iCloud Drive (for example iCloud Drive › Mew) on each device. A note iCloud has not downloaded yet is asked for and left alone until it is there; it is never taken for a deleted note. iCloud's &quot;Note 2.mew&quot; copies are merged back.</p>
+<h3 id="good-to-know">Good to know</h3>
+<ul>
+<li>Keep the notes folder itself out of the shared folder; Mew keeps its own copy and syncs it with the shared folder.</li>
+<li>Don't sync the folder with two-way <code>rsync</code>: it cannot tell which side changed. Use a sync app or WebDAV.</li>
+<li>Delete notes in Mew. A note file you remove from the notes folder with a file manager comes back at the next sync; one you move to another folder there moves on every device.</li>
+<li>A note you delete from the shared folder by hand goes to the Trash. If every note vanishes at once, or more than half of ten or more notes, Mew keeps them on this device and asks first.</li>
+<li>Notes that vanish from a WebDAV server without being deleted in Mew also stay on this device until you choose <strong>Keep Them Here</strong> or move them to the Trash.</li>
+<li>A file a sync app is still writing is left alone for a few seconds; a note that is not whole yet is never opened or treated as damaged.</li>
+<li>A note still cut short after an hour was left by an interrupted copy. A device that has the whole note writes it again and keeps the cut-off file beside it (<code>….damaged-…</code>).</li>
+<li>If Mew can no longer reach the folder (the permission was removed, the drive unplugged), Settings says so; choose the folder again.</li>
+<li>On Android a cloud drive's app (Google Drive, Dropbox) does not keep a real folder on the phone: use Syncthing, or a WebDAV server (<code>rclone serve webdav</code> can front those drives).</li>
+<li>Leave every folder whose name starts with <code>_mew-</code> where it is, on the server or in the shared folder.
+<code>_mew-assets</code> holds large attachments. With <a href="../../help/encryption/">encryption</a> on, <code>_mew-sealed</code> holds all your notes and
+<code>_mew-keys</code> the key that your passphrase opens.</li>
+<li>Attachments download as part of sync, so <strong>Automatic sync on Wi-Fi only</strong> covers them too.</li>
+<li>An attachment no note uses any more is removed from the server after at least 30 days. Mew checks about once a
+week, so it is usually five to six weeks, and longer if you sync seldom or several devices share the checks.
+Notes in one device's Trash do not keep it on the server; that device still has its own copy, and restoring the
+note puts it back.</li>
+</ul>
+<h2 id="how-often-it-syncs">How often it syncs</h2>
+<ul>
+<li><strong>Sync on save</strong>: after each save.</li>
+<li><strong>Sync in background</strong>: also while Mew is closed, on Android, iPhone and iPad. The system decides when, at most every 15 minutes, and waits when the battery is low or saving power. On a computer Mew syncs only while it is running.</li>
+<li><strong>Sync interval</strong>: how often Mew syncs on its own, 5 to 120 minutes. It also syncs when you open it.</li>
+<li><strong>Automatic sync on Wi-Fi only</strong> (WebDAV server; not on Linux and Windows): automatic syncs skip metered connections. <strong>Sync now</strong> always runs. A shared folder needs no network: it syncs offline too.</li>
+<li><strong>Sync settings</strong>: off until you turn it on, on each device. It syncs theme, fonts, toolbar, shortcuts, swipe actions, drawing tools, the list's sort and hidden tags, and the editor's switches. Saved places and map servers sync with them. Text size, the toolbar's position and hiding Markdown marks stay on each device.</li>
+</ul>
+<p>To sync by hand, pull down the notes list on iPhone, iPad and Android, use <strong>File › Sync Now</strong> on the Mac and desktop (⇧⌘S or Ctrl+Shift+S), or tap <strong>Sync now</strong> in <strong>Settings › Sync &amp; Storage</strong> anywhere. Sync &amp; Storage shows the last sync or the current error.</p>
+<p>If a sync fails, Mew shows a message; when syncs keep failing on their own it shows once, not on every try. On the Mac, look at the sync button in the note window's toolbar instead: it says Synced, Syncing, changes waiting, Offline or Sync failed. Click it to sync or to see the error.</p>
+<h2 id="when-two-devices-change-the-same-note">When two devices change the same note</h2>
+<p>Mew merges automatically and never asks. Text edits on both devices are kept, even on the same line in most cases,
+and so are new blocks and ink. In a table, changes to different cells, rows and columns are all kept; if both
+devices change the same cell, the later change wins. For a thing that has one value, such as a picture's size, the
+later change wins too. You may see &quot;Merged changes from another device&quot;.</p>
+<p>Two special cases leave an extra note:</p>
+<ul>
+<li><strong>&quot;(conflict)&quot;</strong> in the title: a note was renamed on another device while you had unsynced edits to it here, so your edits stayed as a separate note.</li>
+<li><strong>&quot;(recovered)&quot;</strong> in the title: a note vanished while you had unsaved edits, and they were kept.</li>
+</ul>
+<p>When a cloud service makes its own &quot;conflicted copy&quot;, Mew folds it back into the note if it is the same note. With <a href="../../help/encryption/">encryption</a> on it cannot: the copy stays in the shared folder, and Mew does not show it.</p>
+<p>Deleting a note on one device moves it to the Trash on the others. If another device changed the note in the meantime, the note comes back instead. A note saved by a newer version is never overwritten; see <a href="../../help/troubleshooting/">Troubleshooting</a>.</p>
+<h2 id="security">Security</h2>
+<ul>
+<li>To keep your notes unreadable on the server or in the shared folder, turn on <a href="../../help/encryption/">Encryption</a>.</li>
+<li><strong>Allow http on your local network</strong> lets you use an <code>http://</code> address for a server on your own network: an address such as <code>192.168.1.20</code>, <code>10.0.0.5</code> or <code>localhost</code>, a <code>.local</code> name, or a one-word name such as <code>nas</code>. Your password and notes then cross that network unencrypted. A server anywhere else must use <code>https://</code>, with the switch on or off.</li>
+<li>Your login is kept in the system's secure storage: Keychain on Apple, Android Keystore, and the OS keyring on desktop. Passwords never go into plain settings or logs.</li>
+<li><strong>On desktop without a keyring</strong> (for example a headless Linux), the login is kept in an encrypted file, with its key on the same computer. That is weaker than a keyring; Settings says so.</li>
+</ul>
+<p>If sync stops, see <a href="../../help/troubleshooting/">Troubleshooting</a>.</p>
+</main>
+<footer><p>Still stuck? Email <a href="mailto:contact@no-time.us">contact@no-time.us</a>.</p></footer>
+</body>
+</html>
