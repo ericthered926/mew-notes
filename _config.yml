@@ -1,0 +1,7 @@
+# GitHub Pages turns the .md files into pages when main is pushed.
+title: Mew Notes
+exclude: [README.md]
+baseurl: /mew-notes
+kramdown:
+  toc_levels: 2..2
+  smart_quotes: apos,apos,quot,quot # as typed: a shortcut like ⌘' must keep its straight mark
