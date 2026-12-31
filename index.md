@@ -6,6 +6,8 @@ title: Mew Notes help and support
 
 Mew Notes is a notes app for typing, handwriting, voice notes and reminders. It has no account, and your notes stay on your device unless you set up sync.
 
+Mew runs on iPhone and iPad (iOS and iPadOS 18 or later), Mac (macOS 15 or later) and Android (8 or later). A desktop app for Linux and Windows is in the works.
+
 ## Guides
 
 <!-- guides: docs/wiki/publish.py -->
